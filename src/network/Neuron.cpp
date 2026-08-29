@@ -116,17 +116,19 @@ void Neuron::calcInpGradHidNeuron(Layer& nextLayer)
 
 void Neuron::updateInputWeights(Layer& prevLayer)
 {
-    std::float64_t learnRate = 0.05; // Learning rate
+    std::float64_t learnRate = 0.0001; // Learning rate
     std::float64_t momFactor = 0.50; // Momentum factor
 
     auto updateWeight = [this, &learnRate, &momFactor] (Neuron& neuron)
     {
+        std::float64_t outVal = neuron.getOutputVal();
+        std::float64_t inpGrad = m_inputGradient;
+
         std::float64_t oldDeltaWeight = neuron.m_outputEdges[m_index].m_deltaWeight;
-        std::float64_t newDeltaWeight = - learnRate * neuron.getOutputVal() * m_inputGradient
-                                   + momFactor * oldDeltaWeight;
+        std::float64_t newDeltaWeight = - learnRate * outVal * inpGrad + momFactor * oldDeltaWeight;
 
         neuron.m_outputEdges[m_index].m_deltaWeight = newDeltaWeight;
-        neuron.m_outputEdges[m_index].m_weight += newDeltaWeight; 
+        neuron.m_outputEdges[m_index].m_weight += newDeltaWeight;
     };
 
     for (uint32_t n = 0; n < prevLayer.size(); ++n)

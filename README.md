@@ -40,14 +40,7 @@ $ ./Neural-Network --topo "2 2 1" --file data.txt > results.txt
 
 ```
 $ ./Data-Generator mul 10000 > data.txt
-$ ./Neural-Network --topo "4 8 6 4" --file data.txt > results.txt
-```
-
-### DIV
-
-```
-$ ./Data-Generator div 10000 > data.txt
-$ ./Neural-Network --topo "20 32 16 10" --file data.txt > results.txt
+$ ./Neural-Network --topo "2 8 4 1" --file data.txt > results.txt
 ```
 
 ### Disclaimer
