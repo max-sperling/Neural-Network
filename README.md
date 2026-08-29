@@ -5,7 +5,7 @@
 Feed-forward neural network (FNN)
 
 - Mesh type: Fully connected (Between layers)
-- Activation function: tanh (Non-linear)
+- Activation function: Leaky ReLU (Non-linear, Range: (-∞, ∞))
 - Training method: Backpropagation
 
 ## Requirements

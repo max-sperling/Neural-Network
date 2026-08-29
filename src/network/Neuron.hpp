@@ -29,10 +29,12 @@ class Layer;
  *                        - r ... Index of layer within network (row)
  *                        - c ... Index of neuron within layer (column)
  * - {[r,c],[r+1,c]} ... Transition in network (from [r,c] to [r+1,c])
- * - E               ... Error function (E(y,ŷ) = 1/2(y-ŷ)²)
- * - A               ... Activation function (A(x) = tanh(x))
- * - ∂f/∂x           ... Partial derivative of f in respect to x
  * - Σ_{i=1}_{n}     ... Sum from i=1 until n
+ * - ∂f/∂x           ... Partial derivative of f in respect to x
+ * - A(x)            ... Activation function (Leaky ReLU, A(x) = (x > 0 ? x : α * x), α = 0.01)
+ * - ∂A/∂x           ... Derivative of activation function (∂A/∂x = (x > 0 ? 1 : α), α = 0.01)
+ * - E(y,ŷ)          ... Error function (E(y,ŷ) = 1/2(y-ŷ)²)
+ * - ∂E/∂y           ... Derivative of error function (∂E/∂y = y-ŷ)
  * - α               ... Learning rate (constant)
  * - β               ... Momentum factor (constant)
  * - ^{t}            ... State at time t
@@ -80,8 +82,8 @@ public:
      * 
      * ∂E_{y_[r,n]}/∂x_[r,n]
      *     = ∂y_[r,n]/∂x_[r,n]    * ∂E_{y_[r,n]}/∂y_[r,n]
-     *     = dA(x_[r,n])/dx_[r,n] * (∂/∂y_[r,n] 1/2(y_[r,n]-ŷ_[r,n])²)
-     *     = (1-tanh²(x_[r,n]))   * (y_[r,n] - ŷ_[r,n])
+     *     = ∂A(x_[r,n])/∂x_[r,n] * (∂/∂y_[r,n] 1/2(y_[r,n]-ŷ_[r,n])²)
+     *     = (x_[r,n] > 0 ? 1 : 0.01) * (y_[r,n] - ŷ_[r,n])
      *
      * @param[in] targetVal ... Expected results
      */
@@ -94,9 +96,9 @@ public:
      * 
      * ∂E_{y_[r,c]}/∂x_[r,c]
      *     = ∂y_[r,c]/∂x_[r,c]    * ∂E_{y_[r,c]}/∂y_[r,c])
-     *     = df(x_[r,c])/dx_[r,c] * Σ_{i=1}_{n}(∂E_{y_[r+1,i]}/∂y_[r,c])
-     *     = (1-tanh²(x_[r,c]))   * Σ_{i=1}_{n}(∂x_[r+1,i]/∂y_[r,c] * ∂E_{y_[r+1,i]}/∂x_[r+1,i])
-     *     = (1-tanh²(x_[r,c]))   * Σ_{i=1}_{n}(w_{[r,c],[r+1,i]} * ∂E_{y_[r+1,i]}/∂x_[r+1,i])
+     *     = ∂A(x_[r,c])/∂x_[r,c] * Σ_{i=1}_{n}(∂E_{y_[r+1,i]}/∂y_[r,c])
+     *     = (x_[r,c] > 0 ? 1 : 0.01) * Σ_{i=1}_{n}(∂x_[r+1,i]/∂y_[r,c] * ∂E_{y_[r+1,i]}/∂x_[r+1,i])
+     *     = (x_[r,c] > 0 ? 1 : 0.01) * Σ_{i=1}_{n}(w_{[r,c],[r+1,i]} * ∂E_{y_[r+1,i]}/∂x_[r+1,i])
      *
      * @param[in] nextLayer ... Next layer
      */

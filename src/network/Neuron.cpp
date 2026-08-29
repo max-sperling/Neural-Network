@@ -16,20 +16,18 @@ namespace {
 
 std::float64_t activationFunction(std::float64_t x)
 {
-    return tanh(x);
+    const std::float64_t alpha = 0.01;
+    return (x > 0.0) ? x : alpha * x;
 }
 
 std::float64_t activationFunctionDerivative(std::float64_t x)
 {
-    // d/dx(tanh(x)) = 1 - tanh²(x)
-
-    return 1.0 - pow(tanh(x), 2);
+    const std::float64_t alpha = 0.01;
+    return (x > 0.0) ? 1.0 : alpha;
 }
 
 std::float64_t errorFunctionDerivative(std::float64_t actual, std::float64_t expected)
 {
-    // d/dx(1/2(tanh(y-ŷ))²) = y - ŷ
-
     return actual - expected;
 }
 
@@ -118,7 +116,7 @@ void Neuron::calcInpGradHidNeuron(Layer& nextLayer)
 
 void Neuron::updateInputWeights(Layer& prevLayer)
 {
-    std::float64_t learnRate = 0.09; // Learning rate
+    std::float64_t learnRate = 0.05; // Learning rate
     std::float64_t momFactor = 0.50; // Momentum factor
 
     auto updateWeight = [this, &learnRate, &momFactor] (Neuron& neuron)
