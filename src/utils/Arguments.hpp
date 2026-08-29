@@ -16,10 +16,10 @@ class Arguments
 public:
     void parseArguments(int argc, char* argv[]);
 
-    std::vector<uint32_t> m_topo;
-    std::string m_file;
-    uint32_t m_verbosity{0};
-    std::float64_t m_learningRate{0.0001};
+    std::vector<uint32_t> m_netTopology;
+    std::string m_inputFile;
+    uint32_t m_verbosityLevel{0};
+    std::float64_t m_learningRate{0.05};
 };
 
 } // namespace utils

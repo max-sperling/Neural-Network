@@ -14,7 +14,7 @@ namespace network {
 Network::Network(const utils::Arguments& args)
     : m_args(args), m_layers(), m_mvAvgError(0.0)
 {
-    auto& topology = args.m_topo;
+    auto& topology = args.m_netTopology;
 
     for (uint32_t l = 0; l < topology.size(); ++l)
     {

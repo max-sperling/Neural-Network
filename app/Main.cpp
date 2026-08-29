@@ -21,7 +21,7 @@ int main(int argc, char* argv[])
 
     std::cout << "General" << "\n";
     std::cout << "Thread(s): 1" << "\n";
-    std::cout << utils::stringifyVector("Topology:", args.m_topo) << "\n";
+    std::cout << utils::stringifyVector("Topology:", args.m_netTopology) << "\n";
 
     // Start timing
     auto trainStart = std::chrono::high_resolution_clock::now();
@@ -39,7 +39,7 @@ int main(int argc, char* argv[])
         network.getResults(resultVals);
         network.propagateBack(targetVals);
 
-        if (args.m_verbosity > 0)
+        if (args.m_verbosityLevel > 0)
         {
             std::cout << "\n" << "Epoch " << epoch << "\n";
             std::cout << utils::stringifyVector("Inputs:", inputVals) << "\n";
@@ -47,7 +47,7 @@ int main(int argc, char* argv[])
             std::cout << utils::stringifyVector("Actual Output:", resultVals) << "\n";
             std::cout << "Avg Error: " << network.getMvAvgError() << "\n";
         }
-        if (args.m_verbosity > 1)
+        if (args.m_verbosityLevel > 1)
         {
             std::cout << "\n" << network.toString();
         }

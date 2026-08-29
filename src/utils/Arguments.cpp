@@ -32,13 +32,13 @@ void Arguments::parseArguments(int argc, char* argv[])
     {
         std::string arg = argv[i];
 
-        if (arg == "--topo" && i+1 < argc)
+        if ((arg == "--net-topology" || arg == "-t") && i+1 < argc)
         {
-            m_topo = parseTopology(argv[++i]);
+            m_netTopology = parseTopology(argv[++i]);
         }
-        else if (arg == "--file" && i+1 < argc)
+        else if ((arg == "--input-file" || arg == "-f") && i+1 < argc)
         {
-            m_file = argv[++i];
+            m_inputFile = argv[++i];
         }
         else if ((arg == "--learning-rate" || arg == "-l") && i+1 < argc)
         {
@@ -49,7 +49,7 @@ void Arguments::parseArguments(int argc, char* argv[])
                 std::cerr << "Learning rate must be a number, default is taken instead now" << std::endl;
             }
         }
-        else if ((arg == "--verbosity" || arg == "-v") && i+1 < argc)
+        else if ((arg == "--verbosity-level" || arg == "-v") && i+1 < argc)
         {
             try {
                 auto verbosity = std::stoi(argv[++i]);
@@ -59,7 +59,7 @@ void Arguments::parseArguments(int argc, char* argv[])
                 }
                 else
                 {
-                    m_verbosity = static_cast<uint32_t>(verbosity);
+                    m_verbosityLevel = static_cast<uint32_t>(verbosity);
                 }
             } catch (...) {
                 std::cerr << "Verbosity level must be an integer, default is taken instead now" << std::endl;
@@ -67,9 +67,10 @@ void Arguments::parseArguments(int argc, char* argv[])
         }
     }
 
-    if (m_topo.empty() || m_file.empty()) {
-        std::cerr << "Usage: " << argv[0]
-                << " --topo <topology> --file <filepath> [--learning-rate <float>] [--verbosity <level>]" << std::endl;
+    if (m_netTopology.empty() || m_inputFile.empty()) {
+        std::cerr << "Usage: " << argv[0] << "\n"
+            << " -t <net-topology (e.g. '2 2 1')>\n -f <input-file (path)>\n"
+            << " [-l <learning-rate (float)>]\n [-v <verbosity-level ([0..2])>]\n";
         std::exit(1);
     }
 }
