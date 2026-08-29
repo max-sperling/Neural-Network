@@ -33,14 +33,14 @@ Feed-forward neural network (FNN)
 
 ```
 $ ./Data-Generator xor 10000 > data.txt
-$ ./Neural-Network --topo "2 2 1" --file data.txt > results.txt
+$ ./Neural-Network --topo "2 2 1" --file data.txt -l 0.05 > results.txt
 ```
 
 ### MUL
 
 ```
-$ ./Data-Generator mul 10000 > data.txt
-$ ./Neural-Network --topo "2 8 4 1" --file data.txt > results.txt
+$ ./Data-Generator mul 1000000 > data.txt
+$ ./Neural-Network --topo "2 16 8 1" --file data.txt -l 0.0001 > results.txt
 ```
 
 ### Disclaimer

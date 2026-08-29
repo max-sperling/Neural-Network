@@ -5,6 +5,7 @@
 #pragma once
 
 #include "Edge.hpp"
+#include "utils/Arguments.hpp"
 
 #include <cstdint>
 #include <stdfloat>
@@ -45,11 +46,12 @@ class Neuron
 public:
     /**
      * @brief Construct a neuron
+     * @param[in] args       ... Arguments
      * @param[in] index      ... Index within its layer
      * @param[in] numOutputs ... Number of output edges
      * @param[in] isBias     ... Indicates if bias node
      */
-    Neuron(int32_t index, uint32_t numOutputs, bool isBias = false);
+    Neuron(const utils::Arguments& args, int32_t index, uint32_t numOutputs, bool isBias = false);
 
     /**
      * @brief Set the output value
@@ -130,6 +132,7 @@ public:
     std::string toString() const;
 
 private:
+    const utils::Arguments& m_args;
     int32_t m_index;
     std::vector<Edge> m_outputEdges;
     std::float64_t m_outputVal;

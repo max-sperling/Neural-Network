@@ -37,7 +37,7 @@ Network::Network(const utils::Arguments& args)
             outEdges = 0;
         }
 
-        m_layers.emplace_back(layerType, outEdges);
+        m_layers.emplace_back(m_args, layerType, outEdges);
 
         for (uint32_t n = 0; n < topology[l]; ++n)
         {

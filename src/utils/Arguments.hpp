@@ -5,6 +5,7 @@
 #pragma once
 
 #include <cstdint>
+#include <stdfloat>
 #include <string>
 #include <vector>
 
@@ -17,7 +18,8 @@ public:
 
     std::vector<uint32_t> m_topo;
     std::string m_file;
-    uint32_t m_verbosity{};
+    uint32_t m_verbosity{0};
+    std::float64_t m_learningRate{0.0001};
 };
 
 } // namespace utils

@@ -33,8 +33,8 @@ std::float64_t errorFunctionDerivative(std::float64_t actual, std::float64_t exp
 
 } // namespace
 
-Neuron::Neuron(int32_t index, uint32_t numOutputs, bool isBias)
-    : m_index(index), m_outputEdges(), m_outputVal(0.0), m_inputGradient(0.0)
+Neuron::Neuron(const utils::Arguments& args, int32_t index, uint32_t numOutputs, bool isBias)
+    : m_args(args), m_index(index), m_outputEdges(), m_outputVal(0.0), m_inputGradient(0.0)
 {
     for (uint32_t i = 0; i < numOutputs; ++i)
     {
@@ -116,11 +116,11 @@ void Neuron::calcInpGradHidNeuron(Layer& nextLayer)
 
 void Neuron::updateInputWeights(Layer& prevLayer)
 {
-    std::float64_t learnRate = 0.0001; // Learning rate
     std::float64_t momFactor = 0.50; // Momentum factor
 
-    auto updateWeight = [this, &learnRate, &momFactor] (Neuron& neuron)
+    auto updateWeight = [this, &momFactor] (Neuron& neuron)
     {
+        std::float64_t learnRate = m_args.m_learningRate;
         std::float64_t outVal = neuron.getOutputVal();
         std::float64_t inpGrad = m_inputGradient;
 

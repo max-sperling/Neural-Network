@@ -27,10 +27,11 @@ public:
 
     /**
      * @brief Construct a layer
+     * @param[in] args       ... Arguments
      * @param[in] type       ... Type of the layer
      * @param[in] numOutputs ... Number of output edges (per neuron)
      */
-    Layer(Type type, uint32_t numOutputs);
+    Layer(const utils::Arguments& args, Type type, uint32_t numOutputs);
 
     /**
      * @brief Add neuron to the layer
@@ -63,6 +64,7 @@ public:
     std::string toString() const;
 
 private:
+    const utils::Arguments& m_args;
     uint32_t m_numOutputs;
     std::vector<Neuron> m_neurons;
     std::optional<Neuron> m_bias;

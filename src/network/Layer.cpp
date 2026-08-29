@@ -9,8 +9,8 @@
 
 namespace network {
 
-Layer::Layer(Type type, uint32_t numOutputs)
-    : m_numOutputs(numOutputs), m_neurons(), m_bias()
+Layer::Layer(const utils::Arguments& args, Type type, uint32_t numOutputs)
+    : m_args(args), m_numOutputs(numOutputs), m_neurons(), m_bias()
 {
     switch (type)
     {
@@ -23,7 +23,7 @@ Layer::Layer(Type type, uint32_t numOutputs)
     case Type::HIDDEN:
         {
             int32_t index = -1;
-            m_bias = std::make_optional<Neuron>(index, m_numOutputs, true);
+            m_bias.emplace(m_args, index, m_numOutputs, true);
             break;
         }
     case Type::OUTPUT:
@@ -37,7 +37,7 @@ Layer::Layer(Type type, uint32_t numOutputs)
 void Layer::addNeuron()
 {
     int32_t index = m_neurons.size();
-    m_neurons.push_back(Neuron(index, m_numOutputs));
+    m_neurons.push_back(Neuron(m_args, index, m_numOutputs));
 }
 
 Neuron& Layer::at(uint32_t position)
