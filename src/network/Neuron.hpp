@@ -20,7 +20,6 @@ class Layer;
  * @brief A neuron is the smallest unit.
  *
  * Legend:
- *
  * - x               ... Input value
  * - y               ... Output value (actual)
  * - ŷ               ... Output value (expected)
@@ -124,6 +123,19 @@ public:
      * @param[in] prevLayer ... Previous layer
      */
     void updateInputWeights(Layer& prevLayer);
+
+    /**
+     * @brief Set the weight of an outgoing edge
+     * @param[in] index  ... Index of the outgoing edge
+     * @param[in] weight ... New weight
+     */
+    void setOutgoingWeight(uint32_t index, std::float64_t weight);
+
+    /**
+     * @brief Get number of outgoing edges
+     * @return Number of outgoing edges
+     */
+    uint32_t getNumOutputs() const;
 
     /**
      * @brief Provide the current neuron states

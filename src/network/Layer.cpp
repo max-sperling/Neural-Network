@@ -50,6 +50,11 @@ uint32_t Layer::size() const
     return m_neurons.size();
 }
 
+uint32_t Layer::getNumOutputs() const
+{
+    return m_numOutputs;
+}
+
 std::optional<Neuron>& Layer::getBias()
 {
     return m_bias;

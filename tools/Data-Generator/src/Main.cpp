@@ -2,7 +2,6 @@
  * @author Max Sperling
  */
 
-#include <array>
 #include <bitset>
 #include <cstdint>
 #include <ctime>

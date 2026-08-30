@@ -59,7 +59,16 @@ public:
     std::string toString() const;
 
 private:
+    /**
+     * @brief Update the moving average error (exponentially smoothed)
+     * @param[in] targetVals ... Expected results
+     */
     void updateMvAvgError(const std::vector<std::float64_t>& targetVals);
+
+    /**
+     * @brief Initialize weights using He Kaiming initialization
+     */
+    void initHeKaiming();
 
     const utils::Arguments& m_args;
     std::vector<Layer> m_layers;

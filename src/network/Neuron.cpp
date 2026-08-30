@@ -143,6 +143,20 @@ void Neuron::updateInputWeights(Layer& prevLayer)
     }
 }
 
+void Neuron::setOutgoingWeight(uint32_t index, std::float64_t weight)
+{
+    if (index < m_outputEdges.size())
+    {
+        m_outputEdges[index].m_weight = weight;
+        m_outputEdges[index].m_deltaWeight = 0.0;
+    }
+}
+
+uint32_t Neuron::getNumOutputs() const
+{
+    return static_cast<uint32_t>(m_outputEdges.size());
+}
+
 std::string Neuron::toString() const
 {
     std::ostringstream oss;

@@ -6,8 +6,9 @@
 
 #include <cmath>
 #include <iostream>
-#include <vector>
+#include <random>
 #include <sstream>
+#include <vector>
 
 namespace network {
 
@@ -44,6 +45,8 @@ Network::Network(const utils::Arguments& args)
             m_layers.back().addNeuron();
         }
     }
+
+    initHeKaiming();
 }
 
 void Network::feedForward(const std::vector<std::float64_t>& inputVals)
@@ -131,6 +134,42 @@ std::string Network::toString() const
         if (l < m_layers.size() - 1) oss << "\n";
     }
     return oss.str();
+}
+
+void Network::initHeKaiming()
+{
+    if (m_layers.size() < 2) return;
+
+    std::random_device rd;
+    std::mt19937 gen(rd());
+
+    for (size_t l = 0; l < m_layers.size() - 1; ++l)
+    {
+        uint32_t layerSize = m_layers[l].size();
+        if (m_layers[l].getBias().has_value()) layerSize += 1;
+
+        double stddev = std::sqrt(2.0 / static_cast<double>(layerSize));
+        std::normal_distribution<double> dist(0.0, stddev);
+
+        // Calculate outgoing weights
+        uint32_t numOutputs = m_layers[l].getNumOutputs();
+        for (uint32_t n = 0; n < m_layers[l].size(); ++n)
+        {
+            for (uint32_t o = 0; o < numOutputs; ++o)
+            {
+                double w = dist(gen);
+                m_layers[l].at(n).setOutgoingWeight(o, w);
+            }
+        }
+        if (m_layers[l].getBias().has_value())
+        {
+            for (uint32_t o = 0; o < numOutputs; ++o)
+            {
+                double w = dist(gen);
+                m_layers[l].getBias().value().setOutgoingWeight(o, w);
+            }
+        }
+    }
 }
 
 void Network::updateMvAvgError(const std::vector<std::float64_t>& targetVals)

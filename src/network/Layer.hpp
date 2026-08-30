@@ -46,10 +46,16 @@ public:
     Neuron& at(uint32_t position);
 
     /**
-     * @brief Get the size of the layer
+     * @brief Get the size of the layer (without bias)
      * @return Size of the layer
      */
     uint32_t size() const;
+
+    /**
+     * @brief Get the number of outputs per neuron in this layer
+     * @return Number of outputs
+     */
+    uint32_t getNumOutputs() const;
 
     /**
      * @brief Get the bias of the layer
