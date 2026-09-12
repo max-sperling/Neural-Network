@@ -2,7 +2,7 @@
 
 ## Description
 
-Feed-forward neural network (FNN)
+Feed-forward neural network (FNN) aka Multilayer perceptron (MLP)
 
 - Mesh type: Fully connected (Between layers)
 - Activation function: Leaky ReLU (Non-linear, Range: (-∞, ∞))
@@ -32,12 +32,16 @@ Feed-forward neural network (FNN)
 
 ### XOR
 
+... an example for a classification.
+
 ```
 $ ./Data-Generator xor 10000 > data.txt
 $ ./Neural-Network --topo "2 2 1" --file data.txt -l 0.05 > results.txt
 ```
 
 ### MUL
+
+... an example for a regression.
 
 ```
 $ ./Data-Generator mul 1000000 > data.txt
